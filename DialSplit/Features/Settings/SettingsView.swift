@@ -22,6 +22,32 @@ struct SettingsView: View {
     @State private var isAppearanceModeExpanded = false
     @State private var isFontScaleExpanded = false
 
+    /// 以前「標準／大／特大」を選んだ人だけ、戻せるよう選択肢を残す（体調メモ・クレメモと同じ）。
+    /// 文字サイズを変えると画面ごと作り直されて @State が初期化されるため、
+    /// 判定はアプリ起動後に初めて設定画面を開いた時の1回だけにする（自動に変えても次回起動までは戻せる）
+    private static let showsFontScalePicker =
+        UserDefaults.standard.integer(forKey: "fontScale") != AppFontScale.system.rawValue
+
+    /// 「設定アプリで変更できます」。訳文の [..](app-settings:) をリンクにして下線を付ける。
+    /// app-settings: は設定アプリのこのアプリのページを開く公開URL
+    /// （文字サイズの画面を直接開く公開URLは無いため、設定アプリを開くところまでにする）
+    private var fontScaleSystemNote: AttributedString {
+        Self.underlinedLinks(AttributedString(localized: "settings.fontScale.systemNote"))
+    }
+
+    /// 選択肢が残っている人が「自動」にした時の「次回から設定アプリで変更できます」
+    private var fontScaleSystemNextNote: AttributedString {
+        Self.underlinedLinks(AttributedString(localized: "settings.fontScale.systemNoteNext"))
+    }
+
+    private static func underlinedLinks(_ source: AttributedString) -> AttributedString {
+        var text = source
+        for run in text.runs where run.link != nil {
+            text[run.range].underlineStyle = .single
+        }
+        return text
+    }
+
     /// App Store のアプリID（割勘 DialSplit）
     private static let appStoreID = "467941202"
 
@@ -148,19 +174,39 @@ struct SettingsView: View {
     @ViewBuilder
     private var fontScaleRow: some View {
         @Bindable var settings = settings
-        AZAdaptiveControlRow {
-            Text(String(localized: "settings.fontScale"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-        } control: {
-            // 文字サイズも同じドロップダウンPickerで揃える
-            AZDropdownPicker(
-                options: AppFontScale.allCases,
-                selection: $settings.fontScale,
-                isExpanded: $isFontScaleExpanded,
-                minWidth: 150
-            ) { scale in
-                Text(LocalizedStringKey(scale.titleKey))
+        VStack(alignment: .leading, spacing: 6) {
+            AZAdaptiveControlRow {
+                Text(String(localized: "settings.fontScale"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            } control: {
+                if Self.showsFontScalePicker {
+                    // 文字サイズも同じドロップダウンPickerで揃える
+                    AZDropdownPicker(
+                        options: AppFontScale.allCases,
+                        selection: $settings.fontScale,
+                        isExpanded: $isFontScaleExpanded,
+                        minWidth: 150
+                    ) { scale in
+                        Text(LocalizedStringKey(scale.titleKey))
+                    }
+                } else {
+                    // 「自動」の人には選択肢の代わりに、システム設定で変えられることを示す。
+                    // 「設定アプリ」の部分だけ下線付きのリンクにし、押すと設定アプリを開く
+                    Text(fontScaleSystemNote)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+
+            // 自動にしても次回起動までは選択肢が残るので、次回からの変更先を伝える
+            if Self.showsFontScalePicker && settings.fontScale.followsSystem {
+                Text(fontScaleSystemNextNote)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .multilineTextAlignment(.trailing)
             }
         }
         .zIndex(isFontScaleExpanded ? 64 : 0)

@@ -38,42 +38,42 @@ enum Scene: Int, CaseIterable {
 let copies: [String: [Copy]] = [
     "ja": [
         Copy(tab: "主画面", title: "回すだけで<wbr>割り勘", text: "合計を入れて<wbr>人数ダイアルを<wbr>回すだけ。<wbr>B/C/Dの金額を決めれば、<wbr>残りはAに<wbr>自動で割り当てます"),
-        Copy(tab: "設定", title: "区分名は<wbr>プリセットから", text: "大富豪・社長・金・特上など。<wbr>文字サイズや<wbr>外観モードも<wbr>選べます"),
+        Copy(tab: "設定", title: "区分名は<wbr>プリセットから", text: "大富豪・社長・金・特上など。<wbr>外観モードも<wbr>選べます"),
         Copy(tab: "パネルスタイル", title: "好みの<wbr>見た目に", text: "明るさ・文字の色・濃淡と<wbr>背景のレザーを<wbr>その場で<wbr>変えられます"),
     ],
     "en-US": [
         Copy(tab: "Main screen", title: "Just turn the dial", text: "Enter the total and turn the people dials. Set the amounts for B/C/D, and the rest goes to A automatically."),
-        Copy(tab: "Settings", title: "Tier names from presets", text: "VIP, Exec, Gold, Premium and more. Pick the font size and appearance mode, too."),
+        Copy(tab: "Settings", title: "Tier names from presets", text: "VIP, Exec, Gold, Premium and more. Pick the appearance mode, too."),
         Copy(tab: "Panel Style", title: "Make it your own", text: "Change the brightness, text color, tone and leather background on the spot."),
     ],
     "de-DE": [
         Copy(tab: "Hauptbildschirm", title: "Einfach am Regler drehen", text: "Gesamtbetrag eingeben und die Personenregler drehen. Beträge für B/C/D festlegen – der Rest geht automatisch an A."),
-        Copy(tab: "Einstellungen", title: "Stufennamen aus Vorlagen", text: "VIP, Chef, Gold, Premium und mehr. Auch Schriftgröße und Erscheinungsbild sind wählbar."),
+        Copy(tab: "Einstellungen", title: "Stufennamen aus Vorlagen", text: "VIP, Chef, Gold, Premium und mehr. Auch das Erscheinungsbild ist wählbar."),
         Copy(tab: "Panel-Stil", title: "Ganz nach deinem Geschmack", text: "Helligkeit, Textfarbe, Ton und Lederhintergrund direkt anpassen."),
     ],
     "es-ES": [
         Copy(tab: "Pantalla principal", title: "Solo gira el dial", text: "Introduce el total y gira los diales de personas. Fija los importes de B/C/D y el resto se asigna solo a A."),
-        Copy(tab: "Ajustes", title: "Nombres con preajustes", text: "VIP, Jefe, Oro, Premium y más. También el tamaño de fuente y el modo de apariencia."),
+        Copy(tab: "Ajustes", title: "Nombres con preajustes", text: "VIP, Jefe, Oro, Premium y más. También el modo de apariencia."),
         Copy(tab: "Estilo del panel", title: "A tu gusto", text: "Cambia el brillo, el color del texto, el tono y el fondo de cuero al momento."),
     ],
     "fr-FR": [
         Copy(tab: "Écran principal", title: "Il suffit de tourner", text: "Saisissez le total et tournez les molettes des personnes. Fixez les montants de B/C/D, le reste revient automatiquement à A."),
-        Copy(tab: "Réglages", title: "Des noms tout prêts", text: "VIP, PDG, Or, Premium et d’autres. Choisissez aussi la taille du texte et le mode d’apparence."),
+        Copy(tab: "Réglages", title: "Des noms tout prêts", text: "VIP, PDG, Or, Premium et d’autres. Choisissez aussi le mode d’apparence."),
         Copy(tab: "Style du panneau", title: "À votre goût", text: "Changez la luminosité, la couleur du texte, la teinte et le fond en cuir sur-le-champ."),
     ],
     "it": [
         Copy(tab: "Schermata principale", title: "Basta girare la ghiera", text: "Inserisci il totale e gira le ghiere delle persone. Fissa gli importi di B/C/D e il resto va ad A in automatico."),
-        Copy(tab: "Impostazioni", title: "Nomi dai preset", text: "VIP, Capo, Oro, Premium e altri. Anche dimensione del testo e modalità aspetto."),
+        Copy(tab: "Impostazioni", title: "Nomi dai preset", text: "VIP, Capo, Oro, Premium e altri. Anche la modalità aspetto."),
         Copy(tab: "Stile pannello", title: "Come piace a te", text: "Cambia luminosità, colore del testo, tono e sfondo in pelle all’istante."),
     ],
     "ko": [
         Copy(tab: "메인 화면", title: "돌리기만 하면 정산", text: "합계를 넣고 인원수 다이얼을 돌리기만 하면 됩니다. B/C/D 금액을 정하면 나머지는 A에 자동으로 배정됩니다"),
-        Copy(tab: "설정", title: "구분 이름은 프리셋에서", text: "대부호·사장·금·특상 등. 글자 크기와 화면 모드도 고를&nbsp;수&nbsp;있습니다"),
+        Copy(tab: "설정", title: "구분 이름은 프리셋에서", text: "대부호·사장·금·특상 등. 화면 모드도 고를&nbsp;수&nbsp;있습니다"),
         Copy(tab: "패널 스타일", title: "취향에 맞는 모습으로", text: "밝기·글자 색상·농담과 가죽 배경을 그 자리에서 바꿀&nbsp;수&nbsp;있습니다"),
     ],
     "zh-Hant": [
         Copy(tab: "主畫面", title: "轉一轉<wbr>就分好帳", text: "輸入合計，<wbr>轉動人數轉盤即可。<wbr>決定B/C/D的金額後，<wbr>餘額自動<wbr>分配給A"),
-        Copy(tab: "設定", title: "級別名稱<wbr>從預設選擇", text: "大富豪、社長、金、特級等。<wbr>文字大小與<wbr>外觀模式<wbr>也能選"),
+        Copy(tab: "設定", title: "級別名稱<wbr>從預設選擇", text: "大富豪、社長、金、特級等。<wbr>外觀模式<wbr>也能選"),
         Copy(tab: "面板樣式", title: "換成<wbr>喜歡的樣子", text: "亮度、文字顏色、濃淡<wbr>與皮革背景，<wbr>當場就能變更"),
     ],
 ]

@@ -3484,6 +3484,112 @@
         }
       }
     },
+    "settings.fontScale.systemNote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der [Einstellungen-App](app-settings:) änderbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change it in the [Settings app](app-settings:)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámbialo en la [app Ajustes](app-settings:)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiable dans l’[app Réglages](app-settings:)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificabile nell’[app Impostazioni](app-settings:)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[設定アプリ](app-settings:)で変更できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[설정 앱](app-settings:)에서 변경할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可在[設定 App](app-settings:)中變更"
+          }
+        }
+      }
+    },
+    "settings.fontScale.systemNoteNext" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab dem nächsten Start in der [Einstellungen-App](app-settings:) änderbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From next time, change it in the [Settings app](app-settings:)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde el próximo inicio, cámbialo en la [app Ajustes](app-settings:)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dès le prochain lancement, modifiable dans l’[app Réglages](app-settings:)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dal prossimo avvio, modificabile nell’[app Impostazioni](app-settings:)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回から[設定アプリ](app-settings:)で変更できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음부터는 [설정 앱](app-settings:)에서 변경할 수 있습니다"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下次起可在[設定 App](app-settings:)中變更"
+          }
+        }
+      }
+    },
     "settings.fontScale.xLarge" : {
       "extractionState" : "stale",
       "localizations" : {

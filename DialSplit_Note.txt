@@ -234,6 +234,8 @@ Gitローカルリポジトリを`GitLocal/DialSplit`から`/Volumes/usb256/GitW
 スキル app-showcase の通り DialSplit の特徴を活かしたデザインで取扱説明の前段と App Store スクショを作成したい
 App Store スクショを iPhone Duo にも対応したい
 
+設定：文字サイズを体調メモやクレメモと同様に自動に移行したい
+
 
 
 -----------AppStore 更新
