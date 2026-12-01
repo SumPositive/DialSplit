@@ -1,5 +1,6 @@
-Novedades de la versión 2.4.0
-- El teclado numérico ahora calcula. Con ÷ × − + puedes dividir el total o restar un descuento al momento
-- Si no sale exacto, elige cómo redondear: hacia arriba, redondeo normal, redondeo bancario o hacia abajo
-- Los ajustes usan ahora menús desplegables, más claros y fáciles de elegir
-- Otras pequeñas correcciones y mejoras
+Novedades de la versión 2.4.1
+- Compatible con iOS 27
+- El tamaño de fuente sigue ahora los ajustes de tu iPhone. Cámbialo desde el enlace «app Ajustes» en Ajustes (si antes elegiste Estándar, Grande o Muy grande, se mantiene)
+- Corregido: los importes de B, C o D puestos a 0 volvían al valor inicial al abrir de nuevo la app
+- Corregido: si el total se superaba por muy poco, A no se mostraba en rojo y la fracción aparecía mal
+- Corregido: en regiones donde el símbolo de la moneda va detrás del importe, como con el euro, la fracción se mostraba mal

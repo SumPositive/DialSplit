@@ -1,5 +1,6 @@
-What's New in 2.4.0
-- The keypad now does math. Use ÷ × − + to split a total or take off a discount right on the spot
-- When it doesn't divide evenly, choose how to round: Round Up, Round Half Up, Banker's Rounding or Round Down
-- Settings now use drop-down menus, so options are cleaner and easier to pick
-- Other minor fixes and improvements
+What's New in 2.4.1
+- Supports iOS 27
+- Font size now follows your iPhone settings. Change it from the "Settings app" link in Settings (if you chose Standard, Large or X-Large before, it stays as is)
+- Fixed an issue where a B, C or D amount set to 0 went back to the default the next time you opened the app
+- Fixed an issue where A wasn't shown in red when the total was exceeded by only a little, and its fraction was shown incorrectly
+- Fixed the fraction display in regions where the currency symbol comes after the amount, such as with the euro

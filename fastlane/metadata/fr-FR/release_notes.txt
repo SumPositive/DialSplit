@@ -1,5 +1,6 @@
-Nouveautés de la version 2.4.0
-- Le pavé numérique calcule désormais. Avec ÷ × − +, divisez le total ou retirez une remise sur-le-champ
-- Quand le compte ne tombe pas juste, choisissez l’arrondi : supérieur, au plus proche, bancaire ou inférieur
-- Les réglages utilisent maintenant des menus déroulants, plus clairs et plus simples à choisir
-- Autres petites corrections et améliorations
+Nouveautés de la version 2.4.1
+- Compatible avec iOS 27
+- La taille du texte suit désormais les réglages de votre iPhone. Modifiez-la via le lien « app Réglages » dans les Réglages (si vous aviez choisi Standard, Grand ou Très grand, ce choix est conservé)
+- Correction : les montants de B, C ou D mis à 0 revenaient à la valeur par défaut à la réouverture de l’app
+- Correction : quand le total était dépassé de très peu, A ne s’affichait pas en rouge et la fraction était erronée
+- Correction : dans les régions où le symbole monétaire suit le montant, comme l’euro, l’affichage de la fraction était décalé

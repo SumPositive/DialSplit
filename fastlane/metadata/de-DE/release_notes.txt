@@ -1,5 +1,6 @@
-Neu in 2.4.0
-- Der Ziffernblock rechnet jetzt mit. Mit ÷ × − + teilst du die Summe oder ziehst einen Rabatt direkt vor Ort ab
-- Geht es nicht glatt auf, wählst du die Rundung: Aufrunden, kaufmännisch runden, Banker-Rundung oder Abrunden
-- Die Einstellungen nutzen jetzt Auswahlmenüs – übersichtlicher und leichter zu bedienen
-- Weitere kleine Korrekturen und Verbesserungen
+Neu in 2.4.1
+- Unterstützt iOS 27
+- Die Schriftgröße folgt jetzt den Einstellungen deines iPhone. Ändern kannst du sie über den Link „Einstellungen-App“ in den Einstellungen (wer früher Standard, Groß oder Sehr groß gewählt hat, behält diese Auswahl)
+- Behoben: Auf 0 gesetzte Beträge bei B, C oder D sprangen beim nächsten Öffnen auf den Standardwert zurück
+- Behoben: Wurde die Summe nur knapp überschritten, erschien A nicht rot und der Rest wurde falsch angezeigt
+- Behoben: In Regionen, in denen das Währungszeichen hinter dem Betrag steht (z. B. Euro), wurde der Rest falsch dargestellt
