@@ -104,6 +104,22 @@ struct MoneyFormatTests {
         #expect(r.extra == ".6")
     }
 
+    @Test("JPY の負の端数は0へ向かって切り捨て、符号を保つ", .enabled(if: isJPY))
+    func extendedTruncatedNegativeJPY() {
+        // −0.5 → "−¥0" + ".5"（floor だと −1.5 になっていた）
+        let half = MoneyFormat.extendedTruncated(realMinor: -0.5)
+        #expect(half.main.contains("-") || half.main.contains("−"))
+        #expect(half.main.contains("0"))
+        #expect(!half.main.contains("1"))
+        #expect(half.extra == ".5")
+
+        // −1.5 → "−¥1" + ".5"
+        let oneHalf = MoneyFormat.extendedTruncated(realMinor: -1.5)
+        #expect(oneHalf.main.contains("1"))
+        #expect(!oneHalf.main.contains("2"))
+        #expect(oneHalf.extra == ".5")
+    }
+
     @Test("ダイアルステップ候補は最大値以下に絞られる")
     func dialStepOptionsBounded() {
         for step in MoneyFormat.dialStepDefinitionOptions {

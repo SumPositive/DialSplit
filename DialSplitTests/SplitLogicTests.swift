@@ -56,6 +56,18 @@ struct SplitLogicTests {
         #expect(vm.split0Status == .negative)
     }
 
+    @Test("わずかな超過（A 1人あたり −0.5）も negative と判定する")
+    func slightlyNegative() {
+        // 合計 1,000、A 2人、B 1人 1,001 → A の実額は −0.5（切り上げると 0）
+        let vm = SplitViewModel.makeForTest(
+            totalRaw: 1_000, persons0: 2,
+            persons1: 1, split1: 1_001
+        )
+        #expect(vm.split0 == 0)
+        #expect(vm.split0RealMinor == -0.5)
+        #expect(vm.split0Status == .negative)
+    }
+
     // MARK: - パラメータ網羅
 
     @Test("status 判定の境界", arguments: [

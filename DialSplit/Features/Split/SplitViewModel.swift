@@ -101,17 +101,24 @@ final class SplitViewModel {
     /// A（大富豪）1人あたり（最小通貨単位切上・自動計算）
     /// WariKan互換: B/C/D への分配後の残余をAで均等割り、端数はAが最小通貨単位で被る
     var split0: Int {
-        let sum0 = totalRaw - persons1 * split1 - persons2 * split2 - persons3 * split3
+        let sum0 = split0Remainder
         let p0   = max(1, persons0)
         let q    = sum0 / p0
         let r    = sum0 % p0
         return r > 0 ? q + 1 : q
     }
 
+    /// B/C/D へ分配した後に A へ残る総額（丸める前・最小通貨単位）
+    private var split0Remainder: Int {
+        totalRaw - persons1 * split1 - persons2 * split2 - persons3 * split3
+    }
+
     var split0Status: Split0Status {
-        let sum0 = totalRaw - persons1 * split1 - persons2 * split2 - persons3 * split3
+        let sum0 = split0Remainder
         let p0   = max(1, persons0)
-        if split0 < 0          { return .negative }
+        // 負数の判定は丸める前の残額で行う。
+        // 切り上げ後の split0 で見ると、−0.5 のようなわずかな超過が 0 になって見逃される
+        if sum0 < 0            { return .negative }
         if split0 * p0 == sum0 { return .exact }
         return .rounded
     }
@@ -119,9 +126,7 @@ final class SplitViewModel {
     /// A 区分の「切り上げ前」の実数値（最小通貨単位）
     /// 例：JPY で sum0=86500, p0=3 → 28833.333...
     var split0RealMinor: Double {
-        let sum0 = totalRaw - persons1 * split1 - persons2 * split2 - persons3 * split3
-        let p0   = max(1, persons0)
-        return Double(sum0) / Double(p0)
+        Double(split0Remainder) / Double(max(1, persons0))
     }
 
     var totalPersons: Int { persons0 + persons1 + persons2 + persons3 }

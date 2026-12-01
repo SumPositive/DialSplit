@@ -213,12 +213,15 @@ struct Panel0View: View {
             attr.foregroundColor = colors.secondary
             return attr
         }
-        if status == .rounded {
+        // 切り上げた時と、割り切れない負数（例: −0.5）の時は1桁多く表示する。
+        // 負数は丸めると 0 や1つ上の値に見えて超過額が分からなくなるため
+        let hasFraction = split0RealMinor != split0RealMinor.rounded(.towardZero)
+        if status == .rounded || (status == .negative && hasFraction) {
             let r = MoneyFormat.extendedTruncated(realMinor: split0RealMinor)
             var main = AttributedString(r.main)
             main.foregroundColor = amountColor
             var extra = AttributedString(r.extra)
-            extra.foregroundColor = Color(red: 0.95, green: 0.45, blue: 0.05)
+            extra.foregroundColor = status == .negative ? amountColor : Color(red: 0.95, green: 0.45, blue: 0.05)
             return main + extra
         }
         var attr = AttributedString(localizedAmount(split0))

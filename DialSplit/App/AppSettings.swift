@@ -101,13 +101,26 @@ enum MoneyFormat {
     /// 切上時の拡張表示：標準精度より1桁多く表示する。
     /// 例：JPY なら "¥28,833" + ".3"、USD なら "$28.83" + "3"
     /// `extra` は表示時に赤字推奨。
+    /// 負の値は0へ向かって切り捨て、符号を保つ（−0.5 → "−¥0" + ".5"、−1.5 → "−¥1" + ".5"）
     static func extendedTruncated(realMinor: Double) -> (main: String, extra: String) {
-        // 整数部（標準精度の最小単位）を切り捨て
-        let mainMinor = Int(floor(realMinor))
-        let main = localizedAmount(mainMinor)
+        // 整数部（標準精度の最小単位）を0へ向かって切り捨てる。
+        // floor だと負の値で1つ下がり、−0.5 が −1.5 と表示されてしまう
+        let magnitude = abs(realMinor)
+        let mainMinor = Int(magnitude.rounded(.towardZero))
+        let main: String
+        if realMinor < 0 {
+            // 0 は書式で符号が付かないので、通貨書式の負号を自分で付ける
+            let formatter = NumberFormatter()
+            formatter.numberStyle = .currency
+            formatter.locale = effectiveLocale
+            formatter.currencyCode = currencyCode
+            main = "\(formatter.negativePrefix ?? "-")\(localizedAmountValue(mainMinor))\(formatter.negativeSuffix ?? "")"
+        } else {
+            main = localizedAmount(mainMinor)
+        }
 
         // 標準精度の1桁下の数字（端数情報）
-        let extraDigit = abs(Int(floor(realMinor * 10))) % 10
+        let extraDigit = Int((magnitude * 10).rounded(.towardZero)) % 10
         let extra: String
         if fractionDigits == 0 {
             // 通貨に小数がない場合は新しく小数点を付与
