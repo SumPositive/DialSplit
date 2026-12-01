@@ -222,7 +222,10 @@ struct Panel0View: View {
             main.foregroundColor = amountColor
             var extra = AttributedString(r.extra)
             extra.foregroundColor = status == .negative ? amountColor : Color(red: 0.95, green: 0.45, blue: 0.05)
-            return main + extra
+            // 記号が後ろに付く地域（例: 28,833 €）でも、追加桁は数字の直後に入れる
+            var suffix = AttributedString(r.suffix)
+            suffix.foregroundColor = amountColor
+            return main + extra + suffix
         }
         var attr = AttributedString(localizedAmount(split0))
         attr.foregroundColor = amountColor

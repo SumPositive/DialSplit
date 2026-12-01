@@ -120,6 +120,39 @@ struct MoneyFormatTests {
         #expect(oneHalf.extra == ".5")
     }
 
+    @Test("通貨記号が後ろに付く地域でも、追加桁は記号の前に入る（ロケール非依存）")
+    func extendedTruncatedSuffixCurrency() {
+        let de = Locale(identifier: "de_DE")
+
+        // 28,836 セント → "28,83" + "6" + " €"（以前は "28,83 €6" になっていた）
+        let r = MoneyFormat.extendedTruncated(realMinor: 2_883.6, locale: de, currencyCode: "EUR")
+        #expect(r.main == "28,83")
+        #expect(r.extra == "6")
+        #expect(r.suffix.contains("€"))
+        #expect(!r.main.contains("€"))
+
+        // 負の値も符号は前、記号は後ろ
+        let neg = MoneyFormat.extendedTruncated(realMinor: -0.5, locale: de, currencyCode: "EUR")
+        #expect(neg.main.hasPrefix("-") || neg.main.hasPrefix("−"))
+        #expect(neg.main.contains("0,00"))
+        #expect(neg.extra == "5")
+        #expect(neg.suffix.contains("€"))
+
+        // 小数のない通貨は、その地域の小数点を使う
+        let yen = MoneyFormat.extendedTruncated(realMinor: 28_833.6, locale: de, currencyCode: "JPY")
+        #expect(yen.extra == ",6")
+    }
+
+    @Test("通貨記号が前に付く地域は接尾辞なし（ロケール非依存）")
+    func extendedTruncatedPrefixCurrency() {
+        let r = MoneyFormat.extendedTruncated(
+            realMinor: 28_833.6, locale: Locale(identifier: "ja_JP"), currencyCode: "JPY"
+        )
+        #expect(r.main == "¥28,833")
+        #expect(r.extra == ".6")
+        #expect(r.suffix.isEmpty)
+    }
+
     @Test("ダイアルステップ候補は最大値以下に絞られる")
     func dialStepOptionsBounded() {
         for step in MoneyFormat.dialStepDefinitionOptions {

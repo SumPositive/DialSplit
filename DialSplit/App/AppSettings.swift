@@ -99,37 +99,59 @@ enum MoneyFormat {
     }
 
     /// 切上時の拡張表示：標準精度より1桁多く表示する。
-    /// 例：JPY なら "¥28,833" + ".3"、USD なら "$28.83" + "3"
-    /// `extra` は表示時に赤字推奨。
+    /// 例：JPY なら "¥28,833" + ".3" + ""、USD なら "$28.83" + "3" + ""、
+    /// ドイツの EUR なら "28,83" + "3" + " €"（記号が後ろに付く地域でも、追加桁は数字の直後に入る）
+    /// `extra` だけを目立つ色にし、`main` と `suffix` は同じ色で表示する。
     /// 負の値は0へ向かって切り捨て、符号を保つ（−0.5 → "−¥0" + ".5"、−1.5 → "−¥1" + ".5"）
-    static func extendedTruncated(realMinor: Double) -> (main: String, extra: String) {
+    static func extendedTruncated(realMinor: Double) -> (main: String, extra: String, suffix: String) {
+        extendedTruncated(realMinor: realMinor, locale: effectiveLocale, currencyCode: currencyCode)
+    }
+
+    /// 地域と通貨を指定できる版（テストで地域ごとの書式を確かめるため）
+    static func extendedTruncated(
+        realMinor: Double,
+        locale: Locale,
+        currencyCode: String
+    ) -> (main: String, extra: String, suffix: String) {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.locale = locale
+        formatter.currencyCode = currencyCode
+        let digits = max(0, formatter.maximumFractionDigits)
+        let isNegative = realMinor < 0
+
+        // 通貨の接頭辞・接尾辞（記号と符号）を先に取り出しておく。
+        // 0 は書式で符号が付かないので、負の時は負の接頭辞・接尾辞を自分で付ける
+        let prefix = (isNegative ? formatter.negativePrefix : formatter.positivePrefix) ?? (isNegative ? "-" : "")
+        let suffix = (isNegative ? formatter.negativeSuffix : formatter.positiveSuffix) ?? ""
+
         // 整数部（標準精度の最小単位）を0へ向かって切り捨てる。
         // floor だと負の値で1つ下がり、−0.5 が −1.5 と表示されてしまう
         let magnitude = abs(realMinor)
         let mainMinor = Int(magnitude.rounded(.towardZero))
-        let main: String
-        if realMinor < 0 {
-            // 0 は書式で符号が付かないので、通貨書式の負号を自分で付ける
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .currency
-            formatter.locale = effectiveLocale
-            formatter.currencyCode = currencyCode
-            main = "\(formatter.negativePrefix ?? "-")\(localizedAmountValue(mainMinor))\(formatter.negativeSuffix ?? "")"
-        } else {
-            main = localizedAmount(mainMinor)
-        }
+
+        // 数字部分だけを通貨の区切り（桁区切り・小数点）で書く
+        var scale = 1
+        for _ in 0..<digits { scale *= 10 }
+        formatter.positivePrefix = ""
+        formatter.positiveSuffix = ""
+        formatter.minimumFractionDigits = digits
+        formatter.maximumFractionDigits = digits
+        let amount = NSDecimalNumber(value: mainMinor).dividing(by: NSDecimalNumber(value: scale))
+        let number = formatter.string(from: amount) ?? amount.stringValue
 
         // 標準精度の1桁下の数字（端数情報）
         let extraDigit = Int((magnitude * 10).rounded(.towardZero)) % 10
         let extra: String
-        if fractionDigits == 0 {
-            // 通貨に小数がない場合は新しく小数点を付与
-            extra = ".\(extraDigit)"
+        if digits == 0 {
+            // 通貨に小数がない場合は、その地域の小数点を新しく付ける
+            let separator = formatter.currencyDecimalSeparator ?? formatter.decimalSeparator ?? "."
+            extra = "\(separator)\(extraDigit)"
         } else {
             // すでに小数がある通貨は1桁だけ追加
             extra = "\(extraDigit)"
         }
-        return (main, extra)
+        return (prefix + number, extra, suffix)
     }
 }
 
