@@ -189,4 +189,36 @@ struct PersistenceTests {
         #expect(vm2.persons1 == 1)
         #expect(vm2.split1 == 4_000)
     }
+
+    @Test("0 にした B/C/D の金額は再 init 後も 0 のまま（初期値に戻らない）")
+    func zeroSplitSurvivesReload() {
+        let suite = makeSuite()
+
+        let vm1 = SplitViewModel(defaults: suite)
+        vm1.persons1 = 1
+        vm1.persons2 = 1
+        vm1.persons3 = 1
+        vm1.split1 = 0
+        vm1.split2 = 0
+        vm1.split3 = 0
+
+        let vm2 = SplitViewModel(defaults: suite)
+        #expect(vm2.split1 == 0)
+        #expect(vm2.split2 == 0)
+        #expect(vm2.split3 == 0)
+    }
+
+    @Test("保存された負の金額は初期値へ戻す")
+    func negativeSplitFallsBackToDefault() {
+        let empty = SplitViewModel(defaults: makeSuite())
+
+        let suite = makeSuite()
+        suite.set(1, forKey: "sv_moneyStorageVersion")
+        suite.set(MoneyFormat.minorUnitScale, forKey: "sv_moneyMinorUnitScale")
+        suite.set(-500, forKey: "sv_split1")
+        suite.set(-1, forKey: "sv_split2")
+        let vm = SplitViewModel(defaults: suite)
+        #expect(vm.split1 == empty.split1)
+        #expect(vm.split2 == empty.split2)
+    }
 }

@@ -203,12 +203,15 @@ final class SplitViewModel {
 
         let defaultSplit1Major = MoneyFormat.currencyCode == "JPY" ? 2_500 : 25
         let defaultSplitMajor = MoneyFormat.currencyCode == "JPY" ? 1_000 : 10
+        // 保存値が無いときの初期値は storedAmount が返す。
+        // 0 は「無料の参加者」として入力・保存できる正しい値なので、そのまま復元する
+        // （初期値へ戻すのは、ありえない負の値が入っていた時だけ）
         _split1 = storedAmount(forKey: "sv_split1", defaultMajorValue: defaultSplit1Major)
-        if _split1 <= 0 { _split1 = defaultSplit1Major * scale }
+        if _split1 < 0 { _split1 = defaultSplit1Major * scale }
         _split2 = storedAmount(forKey: "sv_split2", defaultMajorValue: defaultSplitMajor)
-        if _split2 <= 0 { _split2 = defaultSplitMajor * scale }
+        if _split2 < 0 { _split2 = defaultSplitMajor * scale }
         _split3 = storedAmount(forKey: "sv_split3", defaultMajorValue: defaultSplitMajor)
-        if _split3 <= 0 { _split3 = defaultSplitMajor * scale }
+        if _split3 < 0 { _split3 = defaultSplitMajor * scale }
 
         if let _ = d.object(forKey: "sv_dialUnit") {
             // 新形式: 実値で保存済み
