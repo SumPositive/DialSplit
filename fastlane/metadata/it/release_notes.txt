@@ -1,3 +1,5 @@
 Novità della versione 2.4.0
-- Il tastierino per inserire persone e importi ora esegue addizioni, sottrazioni, moltiplicazioni e divisioni
-- Rivista la modalità di selezione nelle impostazioni
+- Il tastierino ora fa i calcoli. Con ÷ × − + dividi il totale o togli uno sconto all’istante
+- Se il conto non torna preciso, scegli l’arrotondamento: per eccesso, al più vicino, bancario o per difetto
+- Le impostazioni usano ora menu a tendina, più ordinati e facili da scegliere
+- Altre piccole correzioni e migliorie

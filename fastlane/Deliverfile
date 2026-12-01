@@ -14,15 +14,10 @@ submit_for_review(false)
 # バイナリ(ipa)はアップロードしない。メタデータ専用の実行にする
 skip_binary_upload(true)
 
-# スクリーンショットは今回対象外
-skip_screenshots(true)
-
-# メタデータのうち、ファイルが存在する項目のみ送信される。
-# 明示的にテキストだけを扱うことを示しておく。
-overwrite_screenshots(false)
-
-# 実行前に差分を目視確認できるよう、確認プロンプトを残す（自動化時は --force で無効化可能）
-force(false)
+# 【重要】skip_screenshots / overwrite_screenshots / force はここに書かない。
+# Deliverfile はグローバル設定で各レーンの deliver(...) 引数と競合し、
+# upload_screenshots で overwrite: true を渡しても既存スクショが消えず重複する（クレメモで発生）。
+# → Fastfile の各レーン側だけで指定する
 
 # 対象アプリ
 app_identifier("com.azukid.AzSplitIt")

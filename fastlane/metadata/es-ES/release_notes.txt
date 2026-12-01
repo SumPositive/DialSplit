@@ -1,3 +1,5 @@
 Novedades de la versión 2.4.0
-- El teclado numérico para introducir personas e importes ahora permite sumar, restar, multiplicar y dividir
-- Se renovó la forma de seleccionar opciones en los ajustes
+- El teclado numérico ahora calcula. Con ÷ × − + puedes dividir el total o restar un descuento al momento
+- Si no sale exacto, elige cómo redondear: hacia arriba, redondeo normal, redondeo bancario o hacia abajo
+- Los ajustes usan ahora menús desplegables, más claros y fáciles de elegir
+- Otras pequeñas correcciones y mejoras

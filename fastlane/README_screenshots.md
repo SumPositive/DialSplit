@@ -110,5 +110,22 @@ fastlane screenshots_and_upload
   他サイズは自動流用される場合が多い（App Store Connect の仕様に従う）。
 - スクショも、配信済みバージョンでは差し替え可否がストア状態に依存することがある。
   エラーが出たら状態（準備中／配信済み）を確認。
-- 端末フレームやキャッチコピーを載せたい場合は `frameit` を別途組み込む
-  （今回は素のスクショから開始）。
+- 端末の枠と言葉は `frameit` ではなく、下の合成スクリプトで付ける。
+
+---
+
+## App Store 用の合成画像（言葉と背景を付ける）
+
+`Scripts/StoreScreenshots/compose.swift` が、撮影した画面に言葉と背景（革と真鍮）を付けて
+`fastlane/screenshots_store/` に書き出します。**App Store へ送るのはこちら**です。
+
+- 3場面（主画面／設定／パネルスタイル）× 3機種（iPhone 17 Pro Max・iPad Pro 13-inch (M5)・iPhone Duo）× 8言語 = **72枚**
+- レーン: `fastlane compose_screenshots`（合成だけ）。`fastlane screenshots` は撮影のあと自動で合成まで行う
+- `fastlane upload_screenshots` は `screenshots_store` が72枚そろっていないと止まる
+- 背景の革はアプリの `leather_brown` / `leather_black`（Assets.xcassets）をそのまま使う
+- 言葉は azukid.com の取扱説明の前段と同じ。表は azukid.com の `tools/dialsplit_front.py` にあり、
+  `python3 tools/dialsplit_front.py --swift <このリポジトリ>/Scripts/StoreScreenshots/compose.swift` で
+  compose.swift の `copies` を書き出す（compose.swift の copies は手で直さない）
+- iPhone Duo の画面写真がまだ無い言語は、iPhone 17 Pro Max の画面で代用し「注意:」を出す
+- 手動の `iPad ...-04StageManager.png` は合成の対象外（App Store へは送らない）
+- 撮り直したら azukid.com で `python3 tools/dialsplit_shots.py` も実行して取扱説明の画像をそろえる

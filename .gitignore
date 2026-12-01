@@ -20,6 +20,8 @@ fastlane/test_output/
 # スクショは再生成可能な成果物なので除外（ASC が本番、履歴肥大を防ぐ）。
 # 手動 04StageManager.png のみ再生成不可だが実体は ~/Desktop に保管。
 fastlane/screenshots/
+# App Store 用の合成画像（fastlane compose_screenshots で作り直せる）
+fastlane/screenshots_store/
 fastlane/README.md.bak
 vendor/bundle/
 .bundle/

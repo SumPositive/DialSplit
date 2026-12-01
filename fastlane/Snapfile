@@ -12,16 +12,15 @@
 # ビルド不可 → UITest が走らず snapshot 0枚(❌)になる。
 # iOS 26.5 を積む iPad は「iPad Pro 13-inch (M5)」（M4 は 26.0/18.4 しか無い）。
 #
-# 今は iPad のみ撮影（iPhone は撮影済み・下記 clear_previous_screenshots(false) で保護）。
+# iPhone 6.9" と iPad 13" と iPhone Duo を撮る（3カット × 8言語 × 3デバイス）。
+# 撮影後 compose_screenshots で言葉と背景を付けた画像を fastlane/screenshots_store に作る。
+# iPhone Duo は外側画面（1398x2034）。Xcode 27.2 の iOS 27.2 ランタイムが必要
+# （26.5 の UITest ターゲットはそのまま動く）。撮るまでは合成が iPhone 17 Pro Max で代用する
 devices([
-  "iPad Pro 13-inch (M5)"
+  "iPhone 17 Pro Max",
+  "iPad Pro 13-inch (M5)",
+  "iPhone Duo"
 ])
-
-# iPhone を撮り直す場合はこちら（iPad と一緒に）:
-# devices([
-#   "iPhone 17 Pro Max",
-#   "iPad Pro 13-inch (M5)"
-# ])
 
 # 言語コード = 出力フォルダ名（App Store のロケール名に一致させる）かつ -AppleLanguages。
 # 言語切替は SnapshotHelper が language.txt（=この値）で行う。値は各アプリの
@@ -30,8 +29,8 @@ devices([
 # 通貨は UITest 側（DialSplitUITests.swift の currencyLocale）が言語→地域へマップし、
 # -SNAPSHOT_CURRENCY_LOCALE でアプリへ明示渡しする。
 # iPad(520pt幅レイアウト)で8言語のフルスクリーン3カットを撮影。
-# 手動 Stage Manager スクショ(04StageManager.png、英語1枚を全言語共用)は
-# clear_previous_screenshots(false) により消えず、01〜03の後ろに残る。
+# 手動 Stage Manager スクショ(04StageManager.png)は合成の対象外（App Store へは送らない）。
+# 片方の機種だけ撮り直すとき他の機種の分を消さないよう clear_previous_screenshots(false) のまま
 languages(["ja","en-US","de-DE","es-ES","fr-FR","it","ko","zh-Hant"])
 
 # 撮影対象スキーム

@@ -1,3 +1,5 @@
 Neu in 2.4.0
-- Das Tastenfeld für Personenanzahl und Beträge beherrscht jetzt Addition, Subtraktion, Multiplikation und Division
-- Überarbeitete Auswahl in den Einstellungen
+- Der Ziffernblock rechnet jetzt mit. Mit ÷ × − + teilst du die Summe oder ziehst einen Rabatt direkt vor Ort ab
+- Geht es nicht glatt auf, wählst du die Rundung: Aufrunden, kaufmännisch runden, Banker-Rundung oder Abrunden
+- Die Einstellungen nutzen jetzt Auswahlmenüs – übersichtlicher und leichter zu bedienen
+- Weitere kleine Korrekturen und Verbesserungen

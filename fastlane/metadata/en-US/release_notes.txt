@@ -1,3 +1,5 @@
 What's New in 2.4.0
-- The keypad for entering people and amounts now handles addition, subtraction, multiplication, and division
-- Reworked how options are selected in the settings sheets
+- The keypad now does math. Use ÷ × − + to split a total or take off a discount right on the spot
+- When it doesn't divide evenly, choose how to round: Round Up, Round Half Up, Banker's Rounding or Round Down
+- Settings now use drop-down menus, so options are cleaner and easier to pick
+- Other minor fixes and improvements

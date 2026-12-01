@@ -1,3 +1,5 @@
 Nouveautés de la version 2.4.0
-- Le pavé numérique de saisie du nombre de personnes et des montants gère désormais l'addition, la soustraction, la multiplication et la division
-- Sélection des options repensée dans les réglages
+- Le pavé numérique calcule désormais. Avec ÷ × − +, divisez le total ou retirez une remise sur-le-champ
+- Quand le compte ne tombe pas juste, choisissez l’arrondi : supérieur, au plus proche, bancaire ou inférieur
+- Les réglages utilisent maintenant des menus déroulants, plus clairs et plus simples à choisir
+- Autres petites corrections et améliorations

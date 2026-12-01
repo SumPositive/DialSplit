@@ -1,8 +1,9 @@
 DialSplit　割勘
 - 日本語名は `割勘`
-- iOSアプリ `DialSplit` のコードは `GitLocal/DialSplit` にある
-- 取扱説明の日本語版は `GitLocal/azukid.com/docs/jp/sumpo/DialSplit/` にある
-- 取扱説明の英語版は `GitLocal/azukid.com/docs/en/sumpo/DialSplit/` にある
+- Gitローカルリポジトリは `/Volumes/usb256/GitWork`にある
+- iOSアプリ `DialSplit` のコードは `GitWork/DialSplit` にある
+- 取扱説明の日本語版は `GitWork/azukid.com/docs/jp/sumpo/DialSplit/` にある
+- 取扱説明の英語版は `GitWork/azukid.com/docs/en/sumpo/DialSplit/` にある
 - 言語ロケールは、ja,de,en,es,fr,it,ko,zh-Hant に対応
 
 
@@ -207,26 +208,51 @@ $app-store-review-summary
 設定：広告を見て応援する　を廃止
 主画面上部に Packlinと同様に バナー広告を表示したい
 
-
 -----------AppStore 更新
 2.4.0 新機能、更新内容
 - 人数と金額を直接入力するテンキーで四則計算ができるようになりました
 - 設定シートの選択方式を見直しました
 -----
+ブラッシュアップして
 fastlane メタデータを更新して
 2.4.0 準備中、公開アプリパネル、取扱説明を更新して
 -----
-cd /Users/sumpositive/GitLocal/DialSplit
+cd /Volumes/usb256/GitWork/DialSplit
 fastlane upload_metadata
 ---
 fastlane screenshots
 fastlane upload_screenshots
 ---
-本日 2.4.0 公開中、公開アプリパネル、取扱説明 を更新して
+9/17 2.4.0 公開、公開アプリパネル、取扱説明 を更新して
 ------------------------------------------------
 Codex: AppStore レビューを取得して集計分析する
 $app-store-review-summary
 -----
 
+Gitローカルリポジトリを`GitLocal/DialSplit`から`/Volumes/usb256/GitWork/DialSplit`に変更した
 
+スキル app-showcase の通り DialSplit の特徴を活かしたデザインで取扱説明の前段と App Store スクショを作成したい
+App Store スクショを iPhone Duo にも対応したい
+
+
+
+-----------AppStore 更新
+2.4.1 更新内容
+- 
+-----
+ブラッシュアップして
+fastlane メタデータを更新して
+2.4.1 準備中、公開アプリパネル、取扱説明を更新して
+-----
+cd /Volumes/usb256/GitWork/DialSplit
+fastlane upload_metadata
+---
+fastlane screenshots
+fastlane upload_screenshots
+---
+/ 2.4.1 公開、公開アプリパネル、取扱説明 を更新して
+------------------------------------------------
+Codex: AppStore レビューを取得して集計分析する
+$app-store-review-summary
+-----
 
